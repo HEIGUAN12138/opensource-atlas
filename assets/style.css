@@ -189,6 +189,7 @@ h2 { font-size: 22px; margin: 0 0 4px; line-height: 1.4; }
 .pkind.mirror { background: #eef4ff; color: #2a5bd7; border: 1px solid #cfe0ff; }
 .pkind.fork { background: #eef1f7; color: #5b647c; border: 1px solid #dfe4ee; }
 .pkind.link { background: #fff4e6; color: #a25b12; border: 1px solid #f6ddc0; }
+.pkind.course { background: #f4ecff; color: #6d28d9; border: 1px solid #e2d3fb; }
 .proj-desc { color: #4c566f; font-size: 13.5px; margin: 10px 0 12px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag2 {

@@ -9,7 +9,7 @@ window.ATLAS_DATA = {
   totals: {
     projects: 3,
     knowledge: 3,
-    repos: 8,
+    repos: 19,
     codeFiles: 1411,
     codeLines: 199424,
     notes: 420
@@ -78,7 +78,7 @@ window.ATLAS_DATA = {
     { no: "STEP 06", title: "开源单列", desc: "fork / 镜像保留为业务参考，不混进自有项目合计" }
   ],
 
-  scopeNote: "最终收录 3 个自有全栈项目、3 份知识沉淀与 8 条开源参考；数据取自 2026-12-28 的本地仓库与 GitHub 归档，自有项目合计不含 fork / 镜像。",
+  scopeNote: "最终收录 3 个自有全栈项目、3 份知识沉淀与 19 条开源参考；其中新增尚硅谷前端研究院 10 个课程项目、黑马程序员 1 个全栈区块链教程（直接链接原仓库）。数据取自 2026-12-28 的本地仓库与 GitHub 归档，自有项目合计不含 fork / 镜像。",
 
   endDistribution: [
     {
@@ -242,7 +242,10 @@ window.ATLAS_DATA = {
     { id: "erp",          name: "企业信息化", icon: "🏭", desc: "ERP、进销存、制造业" },
     { id: "community",    name: "社区与论坛", icon: "💬", desc: "论坛、贴吧、内容社区" },
     { id: "learning",     name: "学习与资源", icon: "📚", desc: "知识库、技术合集" },
-    { id: "frontend",     name: "前端与小程序", icon: "📱", desc: "小程序、跨端、全栈示例" }
+    { id: "frontend",     name: "前端与小程序", icon: "📱", desc: "小程序、跨端、全栈示例" },
+    { id: "medical",      name: "医疗健康", icon: "🏥", desc: "挂号、诊疗、医疗后台" },
+    { id: "mobility",     name: "出行与代驾", icon: "🚗", desc: "网约车、代驾、出行服务" },
+    { id: "blockchain",   name: "区块链与 Web3", icon: "⛓️", desc: "区块链、智能合约、Web3" }
   ],
 
   repos: [
@@ -397,8 +400,217 @@ window.ATLAS_DATA = {
         { v: "外链", l: "位置" }
       ],
       note: "教程原文，非仓库。"
+    },
+    {
+      id: "sg-syt-vue3",
+      name: "尚硅谷 · 尚医通前台（Vue3）",
+      category: "medical",
+      icon: "🏥",
+      desc: "尚医通前台项目：Vue3 + TypeScript，尚硅谷医疗全栈课程的前端 C 端实现。",
+      upstream: "https://github.com/atguigu-fe/syt-vue3",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["Vue 3", "TypeScript", "尚医通", "医疗健康", "尚硅谷"],
+      metrics: [
+        { v: "Vue 3", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，后端服务不在本仓库。"
+    },
+    {
+      id: "sg-syt-admin-vue3",
+      name: "尚硅谷 · 尚医通后台（Vue3）",
+      category: "medical",
+      icon: "🏥",
+      desc: "尚医通后台管理系统 Vue3 版本，尚硅谷医疗全栈课程的 B 端管理台。",
+      upstream: "https://github.com/atguigu-fe/syt-admin-vue3",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["Vue 3", "后台管理", "尚医通", "医疗健康", "尚硅谷"],
+      metrics: [
+        { v: "Vue 3", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，后端服务不在本仓库。"
+    },
+    {
+      id: "sg-syt-admin-react",
+      name: "尚硅谷 · 尚医通后台（React）",
+      category: "medical",
+      icon: "🏥",
+      desc: "尚医通后台 React 版：React 18、TypeScript、Vite、Ant Design 5、Redux、UnoCSS，含自动路由与 KeepAlive。",
+      upstream: "https://github.com/atguigu-fe/syt-admin-react",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["React 18", "TypeScript", "Vite", "Ant Design 5", "Redux", "UnoCSS", "尚医通", "尚硅谷"],
+      metrics: [
+        { v: "React 18", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，后端服务不在本仓库。"
+    },
+    {
+      id: "sg-shp-mall-mp",
+      name: "尚硅谷 · 尚品汇微信小程序",
+      category: "retail",
+      icon: "🛒",
+      desc: "尚品汇微信小程序前端源码，尚硅谷电商全栈课程的小程序端实现。",
+      upstream: "https://github.com/atguigu-fe/guigu-shp-mall-mp",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["微信小程序", "JavaScript", "尚品汇", "电商", "尚硅谷"],
+      metrics: [
+        { v: "小程序", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，后端服务不在本仓库。"
+    },
+    {
+      id: "sg-sph-mall-admin",
+      name: "尚硅谷 · 尚品汇后台管理（Vue3）",
+      category: "retail",
+      icon: "🛒",
+      desc: "尚品汇后台管理系统 Vue3 版本：Vue3 + Vite + TypeScript + Pinia，电商后台前端。",
+      upstream: "https://github.com/atguigu-fe/guigu-sph-mall-admin",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["Vue 3", "Vite", "TypeScript", "Pinia", "尚品汇", "电商后台", "尚硅谷"],
+      metrics: [
+        { v: "Vue 3", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，后端服务不在本仓库。"
+    },
+    {
+      id: "sg-driver-driver",
+      name: "尚硅谷 · 乐尚代驾司机端",
+      category: "mobility",
+      icon: "🚗",
+      desc: "代驾项目司机端：uni-app + Vue3 + tmui 小程序实现。",
+      upstream: "https://github.com/atguigu-fe/designated-driver-minprogram-driver",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["uni-app", "Vue 3", "tmui", "小程序", "代驾", "尚硅谷"],
+      metrics: [
+        { v: "uni-app", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，后端服务不在本仓库。"
+    },
+    {
+      id: "sg-driver-passenger",
+      name: "尚硅谷 · 乐尚代驾乘客端",
+      category: "mobility",
+      icon: "🚗",
+      desc: "代驾项目乘客端：uni-app + Vue3 + tmui 小程序实现。",
+      upstream: "https://github.com/atguigu-fe/designated-driver-minprogram-passenger",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["uni-app", "Vue 3", "tmui", "小程序", "代驾", "尚硅谷"],
+      metrics: [
+        { v: "uni-app", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，后端服务不在本仓库。"
+    },
+    {
+      id: "sg-smart-factory",
+      name: "尚硅谷 · 智慧工厂数字孪生",
+      category: "erp",
+      icon: "🏭",
+      desc: "智慧工厂前端：Vue3 + TypeScript + Three.js + ECharts + Mock.js + axios-mock-adapter。",
+      upstream: "https://github.com/atguigu-fe/smartFactory",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["Vue 3", "TypeScript", "Three.js", "ECharts", "Mock.js", "数字孪生", "尚硅谷"],
+      metrics: [
+        { v: "Vue 3", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，接口数据由 Mock 提供。"
+    },
+    {
+      id: "sg-logistics-admin",
+      name: "尚硅谷 · 仓储物流后台（Vue3）",
+      category: "warehouse",
+      icon: "📦",
+      desc: "仓储物流管理系统 Vue3 前端源码，尚硅谷 Vue3 实战课程项目。",
+      upstream: "https://github.com/atguigu-fe/logistics-admin-vue3",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["Vue 3", "后台管理", "仓储物流", "尚硅谷"],
+      metrics: [
+        { v: "Vue 3", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源，后端服务不在本仓库。"
+    },
+    {
+      id: "sg-h5-activity",
+      name: "尚硅谷 · 校庆福利抽奖 H5",
+      category: "frontend",
+      icon: "🎉",
+      desc: "尚硅谷 10 周年校庆新学员福利抽奖 H5 活动页：Vue3 + TypeScript。",
+      upstream: "https://github.com/atguigu-fe/guiug-h5-activity",
+      mine: "",
+      kind: "course",
+      kindText: "尚硅谷课程",
+      fullstack: false,
+      tags: ["Vue 3", "TypeScript", "H5", "活动页", "尚硅谷"],
+      metrics: [
+        { v: "Vue 3", l: "主技术栈" },
+        { v: "尚硅谷", l: "来源" },
+        { v: "前端仓库", l: "仓库范围" }
+      ],
+      note: "尚硅谷前端研究院开源（上游本身为 fork 项目）。"
+    },
+    {
+      id: "hm-blockchain",
+      name: "黑马 · 120天全栈区块链开发",
+      category: "blockchain",
+      icon: "⛓️",
+      desc: "黑马程序员 120 天全栈区块链开发开源教程，覆盖 JavaScript、区块链与 Hyperledger Fabric 等。",
+      upstream: "https://github.com/itheima1/BlockChain",
+      mine: "",
+      kind: "course",
+      kindText: "黑马课程",
+      fullstack: true,
+      tags: ["黑马程序员", "JavaScript", "区块链", "Hyperledger Fabric", "全栈", "教程"],
+      metrics: [
+        { v: "4,655", l: "上游 star" },
+        { v: "JavaScript", l: "主语言" },
+        { v: "全栈教程", l: "类型" }
+      ],
+      note: "黑马程序员（itheima1）官方开源教程；直接链接原仓库。"
     }
   ],
 
-  footNote: "数据来源：本地仓库（fish-island）、GitHub 归档（hjy-community-backend / hjy-admin-frontend / life-log-uniapp）与知识笔记仓库；开源参考沿用原 opensource-atlas 的 fork / 镜像清单（Gitee、GitHub 与教程外链）。统计时间为 2026-12-28。源码口径见上方「代码都写在哪」；自有项目合计只计 3 个全栈项目，fork / 镜像与教程单列。私有仓库需登录 GitHub 后访问。"
+  footNote: "数据来源：本地仓库（fish-island）、GitHub 归档（hjy-community-backend / hjy-admin-frontend / life-log-uniapp）与知识笔记仓库；开源参考沿用原 opensource-atlas 的 fork / 镜像清单，并新增黑马程序员（itheima1）与尚硅谷前端研究院（atguigu-fe）的官方开源课程项目（直接链接原仓库）。统计时间为 2026-12-28。源码口径见上方「代码都写在哪」；自有项目合计只计 3 个全栈项目，fork / 镜像与课程项目单列。私有仓库需登录 GitHub 后访问。"
 };

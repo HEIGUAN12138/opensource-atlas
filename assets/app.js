@@ -153,6 +153,8 @@
     if (rp.upstream) {
       if (rp.kind === 'link') {
         links += '<a class="plink ext" href="' + esc(rp.upstream) + '" target="_blank" rel="noopener">查看教程原文 ↗</a>';
+      } else if (rp.kind === 'course') {
+        links += '<a class="plink ext" href="' + esc(rp.upstream) + '" target="_blank" rel="noopener">查看原仓库 ↗</a>';
       } else {
         links += '<a class="plink muted" href="' + esc(rp.upstream) + '" target="_blank" rel="noopener">上游仓库 ↗</a>';
       }
