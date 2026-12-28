@@ -1,47 +1,90 @@
-# 开源仓库图谱 · Open Source Atlas
+# 全栈项目图谱 · Full-Stack Atlas
 
-按**业务领域**整理的开源仓库索引。每个领域下面是具体仓库，卡片点开直达我自己账号下的 fork / 镜像仓库，方便照着抄业务、拆代码。
+> 从「开源仓库图谱」升级而来：以 Java 后端 × Vue / React / uni-app 前端的全栈视角，重新统计并整理项目、知识与开源参考。
+> 风格对齐 [agent-learning-hub](https://heiguan12138.github.io/agent-learning-hub/)：一张卡片地图，能搜索、能筛选、能直达仓库与在线站点。
 
 - 在线站点：<https://heiguan12138.github.io/opensource-atlas/>
-- 姊妹站（网址书签）：<https://heiguan12138.github.io/menav/?page=bookmarks>
-- 所有仓库都在 [`HEIGUAN12138`](https://github.com/HEIGUAN12138) 名下
+- 主人：[`HEIGUAN12138`](https://github.com/HEIGUAN12138)
 
-## 现在收录了什么
+## 页面上有什么
 
-| 业务领域 | 仓库 | 来源 | 我这边 |
-| --- | --- | --- | --- |
-| 工程与建筑 | 智慧工地 YFConstruction | Gitee | 镜像 |
-| 零售与电商 | ShopXO 商城 | Gitee | 镜像 |
-| 物业与社区 | HC 小区物业 WechatOwnerService | Gitee | 镜像 |
-| 仓储与物流 | JeeWMS | GitHub | Fork |
-| 企业信息化 | t3rik-erp | GitHub | Fork |
-| 社区与论坛 | 凌风社区 linfeng-community | GitHub | Fork |
-| 学习与资源 | byoungd/up | GitHub | Fork |
-| 前端与小程序 | 图书商城小程序（教程原文） | 网页 | 外链 |
-| AI 编程 | Claude 使用指南（网页） | 网页 | 外链 |
+| 板块 | 内容 |
+| --- | --- |
+| 顶部 KPI | 3 个全栈项目、19.9 万行业务源码、1,411 个源码文件、3 份知识沉淀、420 篇技术笔记、8 条开源参考 |
+| 我做了什么 | 项目与沉淀时间线 + 整理口径（6 步）+ 数据快照说明 |
+| 代码都写在哪 | 环形图：Java 后端 48.8% / React 前台 49.7% / Vue·uni-app 1.5% |
+| 我的全栈项目 | 项目代码量条形图 + 3 张项目卡片（源码规模、技术标签、后端/前端/在线链接） |
+| 知识与笔记 | Vue3 电商笔记、Spring 源码研究指南、技术博客 |
+| 开源项目 · 按业务领域 | 8 个领域筛选 + 实时搜索 + fork / 镜像 / 教程卡片 |
 
-GitHub 上的 Fork 会带上原始 star / LICENSE；Gitee 的仓库用「镜像」方式整体搬到 GitHub（Gitee 的 `refs/pull/*` 在 GitHub 是 hidden ref，推不上去，属正常现象）。
+## 收录口径
 
-## 加一个新仓库
+- **自有全栈项目**：后端 + 前端 / 移动端都在手的项目，共 3 个：
+  - 摸鱼岛 `fish-island`（二开改造，Java + React / Umi）
+  - 合家云社区后台 `hjy`（Java + Vue 2 管理台）
+  - 生活日志 `life-log-uniapp`（uni-app / Vue 3 + Java 补充接口）
+- **知识沉淀**：Vue3 电商笔记（14 章 / 69 篇）、Spring 源码研究指南、技术博客（420 篇 / 11 类）。
+- **源码统计**：Java / Vue / TS / TSX / JS / JSX / Python / Notebook；
+  排除 `.git`、`node_modules`、`target`、`dist`、`build`、`.umi` 等依赖与构建产物；
+  fish-island 前端约 33 万行游戏数值数据表与 `public/vditor` 第三方静态资源不计入，避免规模虚高。
+- **开源参考**：fork / 镜像 / 教程单列，不计入自有项目合计。原有 fork、镜像均保留，按业务领域归档；其中 7 条为全栈类参考。
 
-只改一个文件：`data/repos.js`。
+## 改数据
 
-1. 想加**新领域**：往 `categories` 里加 `{ id, name, icon, desc }`。
-2. 加**仓库**：往 `repos` 里追加一条：
+只需要改 `data/repos.js`（唯一数据源）：
+
+- `timeline` / `steps` / `scopeNote`：顶部「我做了什么」
+- `endDistribution` / `distNote`：环形图
+- `projNote` / `projects`：项目条形图与项目卡片
+- `notes`：知识与笔记卡片
+- `categories` / `repos`：开源领域筛选、搜索与卡片
+
+新增一个自有项目（追加到 `projects`）：
 
 ```js
 {
-  id: "my-repo",              // 唯一标识
+  id: "my-project",
+  title: "项目展示名",
+  name: "条形图里的短名",
+  kind: "own",              // own | based | know
+  kindText: "我的项目 · 全栈",
+  desc: "一句话说明项目与前后端技术栈",
+  tags: ["Java", "Spring Boot", "Vue 3"],
+  metrics: [
+    { v: "42", l: "源码文件" },
+    { v: "3,213", l: "源码行" },
+    { v: "2 端", l: "前后端双仓" }
+  ],
+  links: [
+    { label: "后端仓库（私有）↗", url: "https://github.com/...", cls: "plink muted" },
+    { label: "在线站点 ↗", url: "https://...", cls: "plink ext" }
+  ],
+  note: "可选说明",
+  codeFiles: 42,
+  codeLines: 3213
+}
+```
+
+新增一个开源参考（追加到 `repos`）：
+
+```js
+{
+  id: "my-repo",
   name: "仓库展示名",
   category: "warehouse",      // 对应 categories 里的 id
+  icon: "📦",
   desc: "一句话说明它解决什么业务问题",
   upstream: "https://github.com/xxx/yyy",
-  mine: "https://github.com/HEIGUAN12138/yyy",  // 我自己的 fork / 镜像
+  mine: "https://github.com/HEIGUAN12138/yyy",  // fork / 镜像；没有就留空
   kind: "fork",               // fork | mirror | link
-  lang: "Java",
-  license: "MIT",
-  stars: 154,
-  icon: "📦",
+  kindText: "GitHub Fork",
+  fullstack: true,            // 是否打「全栈」标记
+  tags: ["Java", "Vue"],
+  metrics: [
+    { v: "154", l: "上游 star" },
+    { v: "Java", l: "主语言" },
+    { v: "MIT", l: "许可证" }
+  ],
   note: "可选提示"
 }
 ```
@@ -52,12 +95,12 @@ GitHub 上的 Fork 会带上原始 star / LICENSE；Gitee 的仓库用「镜像�
 
 ```
 opensource-atlas/
-├── index.html          # 页面骨架（顶栏 / 侧栏 / 主区）
+├── index.html          # 页面骨架
 ├── assets/
-│   ├── style.css       # 全部样式（浅色 + 深色 + 响应式）
-│   └── app.js          # 渲染、搜索、分类高亮、主题切换
+│   ├── style.css       # 全部样式（响应式，沿用 agent-learning-hub 配色）
+│   └── app.js          # 渲染、环形图、条形图、筛选与搜索
 ├── data/
-│   └── repos.js        # 唯一数据源：分类 + 仓库
+│   └── repos.js        # 唯一数据源
 └── README.md
 ```
 
@@ -72,14 +115,8 @@ python -m http.server 8899 --directory opensource-atlas
 
 ## 交互
 
-- `/` 聚焦搜索，`Esc` 清空
-- 搜索匹配仓库名、描述、语言、许可证、领域名
-- 左侧领域可点击跳转，滚动时自动高亮
-- 右上角切换深浅色（跟随系统，记住选择）
-- 深色可直接用 `?theme=dark` 链接分享
-
-## 维护约定
-
-- 一个仓库只归一个领域；跨领域的在 `desc` 里点明另一面。
-- `mine` 优先于 `upstream`：卡片默认跳我自己的仓库，没有才跳上游。
-- 不是仓库的东西（教程、网页指南）用 `kind: "link"`，并在 `note` 里说明「非仓库」。
+- 开源参考：领域标签筛选 + 实时搜索（匹配仓库名、描述、技术栈、领域与提示）
+- `/` 聚焦搜索，`Esc` 清空关键词
+- 空结果会自动提示，不会白屏
+- 所有链接新窗口打开
+- 移动端单列自适应；尊重 `prefers-reduced-motion`
